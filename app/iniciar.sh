@@ -16,6 +16,12 @@ if [ ! -x ".venv/bin/python" ]; then
 fi
 
 if command -v ollama >/dev/null 2>&1; then
+  # Encender Ollama si está instalado pero apagado
+  if ! curl -s -o /dev/null http://localhost:11434/api/tags; then
+    echo "Encendiendo Ollama..."
+    (ollama serve >/dev/null 2>&1 &)
+    for _ in $(seq 1 30); do curl -s -o /dev/null http://localhost:11434/api/tags && break; sleep 1; done
+  fi
   ollama list | grep -q "qwen2.5:3b" || { echo "Descargando el modelo qwen2.5:3b (1,9 GB, solo la primera vez)..."; ollama pull qwen2.5:3b; }
 else
   echo "[!] Ollama no está instalado: los agentes usarán reglas de respaldo."

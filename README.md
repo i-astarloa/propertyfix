@@ -30,7 +30,9 @@ git clone https://github.com/i-astarloa/propertyfix.git
 - **Windows:** doble clic en `app\iniciar.bat`.
 - **macOS / Linux:** `bash app/iniciar.sh`.
 
-El script crea el entorno de Python, instala las dependencias, descarga el modelo `qwen2.5:3b` (1,9 GB, solo la primera vez) y abre la web en <http://localhost:8000>.
+El script crea el entorno de Python, instala las dependencias, enciende Ollama si está apagado, descarga el modelo `qwen2.5:3b` (1,9 GB, solo la primera vez) y abre la web en <http://localhost:8000>.
+
+> **Importante:** <http://localhost:8000> solo funciona mientras la ventana del script está abierta. Si el navegador dice «localhost ha rechazado la conexión», la app está apagada: vuelve a ejecutar `iniciar.bat` (o `iniciar.sh`). GitHub guarda el código; la web se ejecuta en tu ordenador.
 
 <details>
 <summary>Arranque manual (si prefieres no usar el script)</summary>
